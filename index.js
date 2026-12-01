@@ -84,6 +84,7 @@ const activityLogRoutes = require(
 );
 
 const cipcRoutes = require("./routes/VerifyCompany/cipcRoutes");
+const updatedProfileRoutes = require("./routes/UpdatedUserInfo/updatedUseRoutes");
 // ======================================================
 // INITIALIZE EXPRESS
 // ======================================================
@@ -155,7 +156,7 @@ app.use((req, res, next) => {
 
 app.use("/api/auth", authRoutes1);
 
-app.use("/api/auth1", authRoutes);
+app.use("/api/auth", authRoutes);
 
 app.use("/api/otp", otpRoutes);
 app.use("/api/auth", passwordResetRoutes);
@@ -187,7 +188,7 @@ app.use(
   advisoryRoutes
 );
 
-
+app.use("/api/users", updatedProfileRoutes);
 
 
 // ======================================================

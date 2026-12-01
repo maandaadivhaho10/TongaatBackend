@@ -37,14 +37,14 @@ router.get("/:id", getActivityById);
 
 // ED Team updates an activity
 router.put(
-  "/:id",
+  "/:id",authenticateToken,
   authorizeRoles(2),
   updateActivity
 );
 
 // ED Team deletes an activity
 router.delete(
-  "/:id",
+  "/:id",authenticateToken,
   authorizeRoles(2),
   deleteActivity
 );

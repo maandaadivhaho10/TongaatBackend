@@ -1,4 +1,3 @@
-
 const bcrypt = require("bcrypt");
 const db = require("../../config/database");
 
@@ -37,7 +36,6 @@ const login = async (req, res) => {
           role_id,
           first_name,
           last_name,
-          id_number,
           gender,
           phone_number,
           email,
@@ -101,7 +99,6 @@ const login = async (req, res) => {
           role_id: user.role_id,
           first_name: user.first_name,
           last_name: user.last_name,
-          id_number: user.id_number,
           gender: user.gender,
           phone_number: user.phone_number,
           email: user.email,
@@ -160,7 +157,6 @@ const refreshAccessToken = async (req, res) => {
           role_id,
           first_name,
           last_name,
-          id_number,
           gender,
           phone_number,
           email,
@@ -199,7 +195,6 @@ const refreshAccessToken = async (req, res) => {
         role_id: user.role_id,
         first_name: user.first_name,
         last_name: user.last_name,
-        id_number: user.id_number,
         gender: user.gender,
         phone_number: user.phone_number,
         email: user.email,
@@ -258,7 +253,6 @@ const getCurrentUser = async (req, res) => {
           role_id,
           first_name,
           last_name,
-          id_number,
           gender,
           phone_number,
           email,
@@ -304,4 +298,4 @@ module.exports = {
   refreshAccessToken,
   logoutUser,
   getCurrentUser,
-};
+}; 

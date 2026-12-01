@@ -95,7 +95,6 @@ const rotateRefreshToken = async (oldToken) => {
         u.role_id,
         u.first_name,
         u.last_name,
-        u.id_number,
         u.phone_number,
         u.email,
         u.status
@@ -160,7 +159,6 @@ const rotateRefreshToken = async (oldToken) => {
         role_id: user.role_id,
         first_name: user.first_name,
         last_name: user.last_name,
-        id_number: user.id_number,
         phone_number: user.phone_number,
         email: user.email,
       },

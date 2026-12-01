@@ -1,8 +1,5 @@
 const bcrypt = require("bcrypt");
-const nodemailer = require("nodemailer");
-const crypto = require("crypto");
 require("dotenv").config();
-
 
 // =====================================================
 // CREATE USER
@@ -15,30 +12,11 @@ const createUser = async (connection, userData) => {
         title,
         first_name,
         last_name,
-        id_number,
         gender,
         phone_number,
         email,
         password
     } = userData;
-
-
-    // =====================================================
-    // CHECK ID NUMBER
-    // =====================================================
-
-    const [existingId] = await connection.query(
-        `
-        SELECT user_id
-        FROM user
-        WHERE id_number = ?
-        `,
-        [id_number]
-    );
-
-    if (existingId.length > 0) {
-        throw new Error("ID number is already registered");
-    }
 
 
     // =====================================================
@@ -91,6 +69,8 @@ const createUser = async (connection, userData) => {
 
     // =====================================================
     // INSERT USER
+    // id_number is omitted, so its database default
+    // must allow NULL.
     // =====================================================
 
     const sql = `
@@ -99,22 +79,19 @@ const createUser = async (connection, userData) => {
             title,
             first_name,
             last_name,
-            id_number,
             gender,
             phone_number,
             email,
             password_hash
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `;
-
 
     const values = [
         role_id,
         title,
         first_name,
         last_name,
-        id_number,
         gender || null,
         phone_number || null,
         email,

@@ -346,6 +346,109 @@ const getLatestFunding = async (req, res) => {
     }
 };
 
+
+ // =====================================================
+ // UPDATE FUNDING OPPORTUNITY
+ // =====================================================
+
+const updateFunding = async (req, res) => {
+    try {
+        const { fundingId } = req.params;
+
+        const {
+            title,
+            institution_funder,
+            description
+        } = req.body;
+
+        // Validate funding ID
+        if (!Number.isInteger(Number(fundingId)) || Number(fundingId) <= 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid funding opportunity ID"
+            });
+        }
+
+        // Validate required fields
+        if (
+            !validText(title) ||
+            !validText(institution_funder) ||
+            !validText(description)
+        ) {
+            return res.status(400).json({
+                success: false,
+                message:
+                    "Title, institution/funder and description are required"
+            });
+        }
+
+        const updatedFunding =
+            await fundingService.updateFundingService({
+                funding_id: Number(fundingId),
+                title: title.trim(),
+                institution_funder: institution_funder.trim(),
+                description: description.trim(),
+                updated_by: req.user.user_id
+            });
+
+        if (!updatedFunding) {
+            return res.status(404).json({
+                success: false,
+                message: "Funding opportunity not found"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Funding opportunity updated successfully",
+            data: updatedFunding
+        });
+
+    } catch (error) {
+        return sendError(res, error);
+    }
+};
+
+
+// =====================================================
+// DELETE FUNDING OPPORTUNITY
+// =====================================================
+
+const deleteFunding = async (req, res) => {
+    try {
+        const { fundingId } = req.params;
+
+        // Validate funding ID
+        if (!Number.isInteger(Number(fundingId)) || Number(fundingId) <= 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid funding opportunity ID"
+            });
+        }
+
+        const deletedFunding =
+            await fundingService.deleteFundingService(
+                Number(fundingId)
+            );
+
+        if (!deletedFunding) {
+            return res.status(404).json({
+                success: false,
+                message: "Funding opportunity not found"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Funding opportunity deleted successfully",
+            data: deletedFunding
+        });
+
+    } catch (error) {
+        return sendError(res, error);
+    }
+};
+
 module.exports = {
     createFunding,
     getAllFunding,
@@ -354,5 +457,5 @@ module.exports = {
     applyForFunding,
     getFundingResponses,
     getMyFundingApplications,
-    updateFundingResponseStatus,getLatestFunding
+    updateFundingResponseStatus,getLatestFunding,deleteFunding,updateFunding
 };

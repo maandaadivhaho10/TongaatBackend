@@ -78,13 +78,14 @@ const initializeChatSocket = (httpServer) => {
       next();
 
     } catch (error) {
-      console.error(
-        "Socket authentication error:",
-        error.message
-      );
+  console.error("Socket authentication error:", {
+    message: error.message,
+    name: error.name,
+    userId: socket.data.userId || null
+  });
 
-      next(new Error("Invalid or expired token"));
-    }
+  next(new Error("Invalid or expired token"));
+}
   });
 
   // ====================================================

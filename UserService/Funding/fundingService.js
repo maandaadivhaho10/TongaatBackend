@@ -271,6 +271,87 @@ const getLatestFunding = async () => {
 
     return rows;
 };
+
+
+ // =====================================================
+ // UPDATE FUNDING OPPORTUNITY SERVICE
+ // =====================================================
+
+const updateFundingService = async ({
+    funding_id,
+    title,
+    institution_funder,
+    description
+}) => {
+
+    // Check whether funding opportunity exists
+    const [existing] = await db.execute(
+        `SELECT funding_id
+         FROM fundingopportunity
+         WHERE funding_id = ?`,
+        [funding_id]
+    );
+
+    if (existing.length === 0) {
+        return null;
+    }
+
+    // Update funding opportunity
+    await db.execute(
+        `UPDATE fundingopportunity
+         SET
+            title = ?,
+            institution_funder = ?,
+            description = ?
+         WHERE funding_id = ?`,
+        [
+            title,
+            institution_funder,
+            description,
+            funding_id
+        ]
+    );
+
+    // Return updated record
+    const [updated] = await db.execute(
+        `SELECT *
+         FROM fundingopportunity
+         WHERE funding_id = ?`,
+        [funding_id]
+    );
+
+    return updated[0];
+};
+
+
+// =====================================================
+// DELETE FUNDING OPPORTUNITY SERVICE
+// =====================================================
+
+const deleteFundingService = async (funding_id) => {
+
+    // Check whether funding opportunity exists
+    const [existing] = await db.execute(
+        `SELECT *
+         FROM fundingopportunity
+         WHERE funding_id = ?`,
+        [funding_id]
+    );
+
+    if (existing.length === 0) {
+        return null;
+    }
+
+    // Delete funding opportunity
+    await db.execute(
+        `DELETE FROM fundingopportunity
+         WHERE funding_id = ?`,
+        [funding_id]
+    );
+
+    return existing[0];
+};
+
 module.exports = {
     createFundingService,
     getAllFundingService,
@@ -279,5 +360,5 @@ module.exports = {
     applyForFundingService,
     getFundingResponsesService,
     getMyFundingApplicationsService,
-    updateFundingResponseStatusService,getLatestFunding
+    updateFundingResponseStatusService,getLatestFunding,deleteFundingService,updateFundingService
 };

@@ -10,7 +10,7 @@ const {
     applyForFunding,
     getFundingResponses,
     getMyFundingApplications,
-    updateFundingResponseStatus,getLatestFunding
+    updateFundingResponseStatus,getLatestFunding,updateFunding,deleteFunding
 } = require("../../controllers/Funding/fundingController");
 // Adjust this path to your existing middleware
 const 
@@ -103,6 +103,22 @@ router.get(
 );
 
 router.get("/:id", getFundingById);
+
+// UPDATE FUNDING OPPORTUNITY
+router.put(
+    "/:fundingId",
+    authenticateToken,
+    authorizeRoles(2, 4),
+    updateFunding
+);
+
+// DELETE FUNDING OPPORTUNITY
+router.delete(
+    "/:fundingId",
+    authenticateToken,
+    authorizeRoles(2, 4),
+    deleteFunding
+);
 
 
 
