@@ -96,7 +96,7 @@ const app = express();
 // ======================================================
 const allowedOrigins = (
   process.env.CORS_ORIGINS ||
-  "http://localhost:3000,http://localhost:5173,https://tongaat-new-web-app.vercel.app"
+  "http://localhost:3000,http://localhost:5173,https://tongaatnewwebapp-production.up.railway.app"
 )
   .split(",")
   .map(origin => origin.trim());
