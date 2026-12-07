@@ -196,9 +196,10 @@ async function getAllTendersController(req, res) {
 
     try {
 
-        const tenders =
-            await getAllTenders();
+        // Get authenticated user's role
+        const roleId = req.user.role_id;
 
+        const tenders = await getAllTenders(roleId);
 
         return res.status(200).json({
 
@@ -208,7 +209,6 @@ async function getAllTendersController(req, res) {
 
             tenders
         });
-
 
     } catch (error) {
 
@@ -221,8 +221,7 @@ async function getAllTendersController(req, res) {
 
             success: false,
 
-            message:
-                "Failed to fetch tenders",
+            message: "Failed to fetch tenders",
 
             error: error.message
         });

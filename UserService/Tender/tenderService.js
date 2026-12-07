@@ -43,9 +43,9 @@ async function createTender({
 // GET ALL TENDERS
 // =====================================================
 
-async function getAllTenders() {
+async function getAllTenders(roleId) {
 
-    const query = `
+    let query = `
         SELECT
             tender_id,
             title,
@@ -57,14 +57,23 @@ async function getAllTenders() {
             image_url,
             created_at
         FROM tenderopportunity
-        ORDER BY created_at DESC
     `;
+
+    // SMME: Only tenders that have not closed
+    if (Number(roleId) === 1) {
+        query += `
+            WHERE closing_date >= CURDATE()
+        `;
+    }
+
+    // ED Team: Fetch all tenders
+
+    query += ` ORDER BY created_at DESC`;
 
     const [rows] = await db.execute(query);
 
     return rows;
 }
-
 
 // =====================================================
 // GET TENDER BY ID

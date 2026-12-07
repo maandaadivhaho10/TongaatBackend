@@ -13,7 +13,7 @@ const {
   updateUserRole,
 } = require("../../controllers/SuperAdmin/superAdminUserActionsController");
 const {
-  createUser,
+  createUser,deleteUser
 } = require(
   "../../controllers/SuperAdmin/userManagementController"
 );
@@ -57,5 +57,11 @@ router.post(
   authenticateToken,
   authorizeRoles(4),
   createUser
+);
+router.delete(
+    "/:id",
+    authenticateToken,
+    authorizeRoles(4),
+    deleteUser
 );
 module.exports = router;

@@ -3,6 +3,7 @@ const bcrypt = require("bcryptjs");
 
 const ALLOWED_ROLES = [1, 2, 3];
 
+// CREATE MANAGED USER
 const createManagedUser = async (userData, createdBy) => {
   const {
     title,
@@ -112,8 +113,6 @@ const createManagedUser = async (userData, createdBy) => {
 
     const userId = result.insertId;
 
-    // Log the action within the same transaction.
-    // This ensures the user and audit log are saved together.
     await connection.query(
       `
       INSERT INTO activity_log (
@@ -150,6 +149,7 @@ const createManagedUser = async (userData, createdBy) => {
       email: email.trim().toLowerCase(),
       status: "ACTIVE",
     };
+
   } catch (error) {
     if (connection) {
       await connection.rollback();
@@ -161,11 +161,104 @@ const createManagedUser = async (userData, createdBy) => {
     }
 
     throw error;
+
   } finally {
     if (connection) connection.release();
   }
 };
 
+
+
+// DEACTIVATE MANAGED USER
+const deleteUser = async (userId, deactivatedBy) => {
+  let connection;
+
+  try {
+    connection = await db.getConnection();
+
+    await connection.beginTransaction();
+
+    // Check whether user exists
+    const [users] = await connection.query(
+      `
+      SELECT user_id, first_name, last_name, status
+      FROM \`user\`
+      WHERE user_id = ?
+      LIMIT 1
+      `,
+      [userId]
+    );
+
+    if (users.length === 0) {
+      const error = new Error("User not found");
+      error.statusCode = 404;
+      throw error;
+    }
+
+    const user = users[0];
+
+    // Check if already inactive
+    if (user.status === "INACTIVE") {
+      const error = new Error("User account is already inactive");
+      error.statusCode = 400;
+      throw error;
+    }
+
+    // Update account status instead of deleting
+    await connection.query(
+      `
+      UPDATE \`user\`
+      SET status = 'INACTIVE'
+      WHERE user_id = ?
+      `,
+      [userId]
+    );
+
+    // Record deactivation in activity log
+    await connection.query(
+      `
+      INSERT INTO activity_log (
+        user_id,
+        action,
+        module,
+        description,
+        entity_type,
+        entity_id
+      )
+      VALUES (?, ?, ?, ?, ?, ?)
+      `,
+      [
+        deactivatedBy,
+        "UPDATE",
+        "USER_MANAGEMENT",
+        `Deactivated user account: ${user.first_name} ${user.last_name}`,
+        "user",
+        String(userId),
+      ]
+    );
+
+    await connection.commit();
+
+    return {
+      user_id: userId,
+      status: "INACTIVE",
+      message: "User account deactivated successfully",
+    };
+
+  } catch (error) {
+    if (connection) {
+      await connection.rollback();
+    }
+
+    throw error;
+
+  } finally {
+    if (connection) connection.release();
+  }
+};
+
+
 module.exports = {
   createManagedUser,
+  deleteUser,
 };
