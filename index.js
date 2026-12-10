@@ -341,16 +341,10 @@ httpServer.listen(PORT, "0.0.0.0", async () =>{
   // ====================================================
 
   try {
-    const connection = await pool.getConnection();
-
-    console.log("MySQL database connected successfully");
-
-    connection.release();
-
-  } catch (error) {
-    console.error(
-      "Database connection failed:",
-      error.message
-    );
-  }
+  const connection = await pool.getConnection();
+  console.log("MySQL database connected successfully");
+  connection.release();
+} catch (error) {
+  console.error("Database connection failed:", error.code, error);
+ }
 });
