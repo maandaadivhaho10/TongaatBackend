@@ -1,12 +1,11 @@
 
-const transporter = require("../config/email");
+const { sendEmail } = require("../config/Resendemail");
 
 async function sendOtpEmail(email, otp) {
 
-    await transporter.sendMail({
-        from: process.env.EMAIL_USER,
+    await sendEmail({
         to: email,
-        subject: "TongaatSMME Registration OTP",
+        subject: "TongaatSMME Registration OTP 2",
         html: `
             <div>
                 <h2>Registration Verification</h2>
