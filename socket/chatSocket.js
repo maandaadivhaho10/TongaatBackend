@@ -11,7 +11,7 @@ const initializeChatSocket = (httpServer) => {
 
   const allowedOrigins = (
     process.env.CORS_ORIGINS ||
-    "http://localhost:3000,http://localhost:5173,https://tongaatnewwebapp-production.up.railway.app/"
+    "http://localhost:3000,http://localhost:5173,https://tongaatnewwebapp-frontend.up.railway.app/"
   )
     .split(",")
     .map(origin => origin.trim());
